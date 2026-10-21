@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #10211d;
+  --color-paper: #f5f5ef;
+  --color-muted: #818a83;
+  --color-line: #e2e5dc;
+  --color-accent: #f26443;
+  --color-mets: #ff5910;
+  --color-navy: #092c5c;
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-space-grotesk);
+  --shadow-soft: 0 18px 50px rgba(16, 33, 29, 0.06);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f5f5ef;
+  --ink: #10211d;
+  --muted: #818a83;
+  --line: #e2e5dc;
+  --accent: #f26443;
+  --team-primary: #ff5910;
+  --team-secondary: #092c5c;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--paper); }
+body { min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+::selection { color: white; background: var(--team-primary); }
+
+.app-shell { min-height: 100vh; background-image: linear-gradient(rgba(16,33,29,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(16,33,29,.025) 1px, transparent 1px); background-size: 32px 32px; }
+.fade-up { animation: fade-up .55s both; }
+.fade-up-delay { animation: fade-up .65s .08s both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.scrollbar-hide { scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
