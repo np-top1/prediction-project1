@@ -8,6 +8,7 @@ import {
   Sparkles, Star, TicketCheck, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MLBIntelligence from "@/components/mlb-intelligence";
 import { LEAGUES, TEAM_COLORS, TEAMS, type Game, type League } from "@/lib/sports";
 
 type User = { id: string; email: string; name: string; favorites: string[]; favoriteTeam: string | null };
@@ -259,6 +260,8 @@ export default function Dashboard() {
           {LEAGUES.map((item) => <button key={item} onClick={() => { setLeague(item); setSearch(""); }} className={`relative flex min-w-[88px] items-center justify-center gap-2 px-4 py-3 text-sm transition ${league === item ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}><LeagueMark league={item} />{item}{league === item && <span className="absolute inset-x-4 -bottom-px h-[2px] bg-[var(--team-primary)]" />}</button>)}
           <span className="ml-auto hidden items-center gap-1 pb-3 text-[11px] text-muted sm:flex"><CircleHelp size={13} /> Predictions are estimates</span>
         </div>
+
+        {league === "MLB" && <MLBIntelligence />}
 
         <div className="grid items-start gap-7 xl:grid-cols-[minmax(0,1fr)_310px]">
           <section className="min-w-0">
